@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chúc Mừng Năm Mới Âm Lịch</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bangers&family=Spectral:wght@400;600;800&family=East+Sea+Dokdo&family=Dancing+Script:wght@700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <canvas id="fireworks"></canvas>
+  <div id="petals-container"></div>
+  <div class="lantern-container">
+    <div class="lantern l1"></div>
+    <div class="lantern l2"></div>
+    <div class="lantern l3"></div>
+    <div class="lantern r1"></div>
+    <div class="lantern r2"></div>
+    <div class="lantern r3"></div>
+  </div>
+  <div class="post-decor" aria-hidden="true">
+    <div class="post-bg"></div>
+    <img class="post-cloud cloud-1" src="decor/big-clouds1.png" alt="" />
+    <img class="post-cloud cloud-2" src="decor/big-clouds2.png" alt="" />
+    <img class="post-cloud cloud-3" src="decor/big-clouds3.png" alt="" />
+    <img class="post-flower f1" src="decor/flower.png" alt="" />
+    <img class="post-flower f2" src="decor/flower1.png" alt="" />
+    <img class="post-flower f3" src="decor/flower2.png" alt="" />
+    <img class="post-cloud-red c1" src="decor/cloud-red1.png" alt="" />
+    <img class="post-cloud-red c2" src="decor/cloud-red2.png" alt="" />
+    <img class="post-circle" src="decor/circular-pattern.png" alt="" />
+    <img class="post-pattern" src="decor/pattern.png" alt="" />
+  </div>
+  <div class="post-gate" aria-hidden="true">
+    <div class="gate-ring">
+      <img class="rim" src="decor/circular-pattern.png" alt="" />
+      <div class="inner">
+        <img src="img/backg.png" alt="" />
+      </div>
+      <div class="gate-year" id="gateYear"></div>
+    </div>
+    <img class="gate-cloud red-1" src="decor/cloud-red1.png" alt="" />
+    <img class="gate-cloud red-2" src="decor/cloud-red2.png" alt="" />
+    <img class="gate-cloud red-3" src="decor/cloud-red1.png" alt="" />
+    <img class="gate-cloud red-4" src="decor/cloud-red2.png" alt="" />
+    <img class="gate-cloud red-5" src="decor/cloud-red1.png" alt="" />
+    <div class="gate-cloud-gold g1"></div>
+    <div class="gate-cloud-gold g2"></div>
+    <img class="gate-bottom-cloud" src="decor/big-clouds3.png" alt="" />
+    <button class="gate-button" id="gateBtn">
+      <span>Ấn vào đây nè!</span>
+      <i class="fa-solid fa-heart"></i>
+    </button>
+  </div>
+  <main>
+    <section class="card">
+      <h1>Tết Rực Rỡ</h1>
+
+      <div class="tet-info">
+        <p class="tet-meta">✨ Sắp Tết 2026 - Tết Việt Nam - Tết Bính Ngọ 2026 ✨</p>
+        <h2 class="tet-countdown-title">Đếm ngược đến Tết 2026 💫 Năm Bính Ngọ</h2>
+        <div class="tet-date-box">
+          <p class="tet-date-title">Đón Tết Nguyên Đán Bính Ngọ ⭐</p>
+          <p class="tet-date-detail" id="currentDate">Đang cập nhật...</p>
+        </div>
+      </div>
+
+      <p class="subtitle"></p>
+
+      <div class="countdown" id="countdown">
+        <div class="time-box">
+          <div class="time-value" id="days">00</div>
+          <div class="time-label">Ngày</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="hours">00</div>
+          <div class="time-label">Giờ</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="minutes">00</div>
+          <div class="time-label">Phút</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="seconds">00</div>
+          <div class="time-label">Giây</div>
+        </div>
+      </div>
+
+      <div class="status" id="status"></div>
+
+      <div class="cta" id="testCta" style="display: none;">
+        <button id="testBtn">Giả lập về 0</button>
+      </div>
+
+      <div class="cta" id="cta">
+        <button id="fireBtn">Bật pháo hoa ngay</button>
+      </div>
+
+      <div class="greeting" id="greeting">
+        <h2>Chúc mừng năm mới!</h2>
+        <p id="greetingText">Năm mới an khang, sức khỏe dồi dào, vạn sự như ý.</p>
+      </div>
+
+      <div class="lixi">
+        <h3>Phong bao lì xì</h3>
+        <button id="lixiBtn">Mở bao lì xì</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="lixi-overlay" id="lixiOverlay">
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="close-lixi" id="closeLixi">&times;</div>
+      <div class="flap"></div>
+      <div class="envelope"></div>
+      <div class="paper" id="lixiPaper">
+        Chúc bạn một năm mới vạn sự như ý!
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="musicToggle">Nhac nen: Bat</button>
+    <button id="sfxToggle">Am phao hoa: Bat</button>
+  </div>
+
+  <div class="lion-dance" aria-hidden="true">
+    <img class="lion-sprite" src="img/image.png" alt="" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
