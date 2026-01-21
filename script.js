@@ -48,6 +48,8 @@ function pad(value) {
 
 function showPostMidnightState(autoCelebrate) {
     countdownEl.style.display = "none";
+    const tetInfo = document.querySelector(".tet-info");
+    if (tetInfo) tetInfo.style.display = "none";
     statusEl.textContent = "Đã qua giao thừa âm lịch. Bấm nút để bùng nổ pháo hoa!";
     ctaEl.style.display = "block";
     testCtaEl.style.display = "none";
